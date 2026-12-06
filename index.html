@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Sheru Mining Sheru Bhai</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f3f5f9;color:#1a1c23;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:12px 12px 90px;user-select:none;-webkit-user-select:none}
+.app{max-width:440px;margin:auto}
+#loader{position:fixed;inset:0;background:radial-gradient(circle at top,#2b2109,#0d0d12);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;transition:opacity .4s,visibility .4s}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{width:125px;height:125px;border-radius:50%;border:4px solid #f5b82e;box-shadow:0 0 35px #f5b82e88;overflow:hidden;animation:pulse 1.5s infinite ease-in-out;margin-bottom:16px}
+.loader-logo img{width:100%;height:100%;object-fit:cover}
+.loader-title{font-size:26px;font-weight:900;color:#ffdf78}
+.spinner{width:40px;height:40px;border:4px solid rgba(255,255,255,.15);border-top-color:#f5b82e;border-radius:50%;animation:spin .8s linear infinite;margin-top:22px}
+.load-text{font-size:13px;color:#ffdf78;margin-top:10px;font-weight:700}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+header,.panel,.tapbox{background:#fff;border:1px solid #e4e7ec;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.brand{color:#b87a00;font-weight:900;font-size:18px}
+.stats{display:flex;justify-content:space-around;text-align:center;margin-top:12px;background:#f8f9fc;border:1px solid #eceef2;padding:12px;border-radius:14px}
+.value{font-size:24px;font-weight:900;color:#111}
+.label{font-size:10px;color:#667085;font-weight:700;letter-spacing:.5px}
+.boss{background:linear-gradient(135deg,#fff8eb,#ffefd1);padding:12px 14px;border:1px solid #f5b82e;border-radius:16px;margin-bottom:12px}
+.boss b{color:#9a5b00;font-size:14px}
+.bar{height:10px;background:#e5d3b3;border-radius:20px;overflow:hidden;margin-top:8px}
+.fill{height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#d97706);transition:width .2s}
+.tapbox{text-align:center;padding:24px 12px}
+.skinname{display:inline-block;background:#111318;color:#ffdf78;padding:5px 14px;border-radius:12px;margin-bottom:18px;font-size:12px;font-weight:700}
+.coin{position:relative;width:245px;height:245px;border-radius:50%;overflow:hidden;margin:auto;padding:7px;background:linear-gradient(140deg,#fff3b0,#f5b82e,#b37409);box-shadow:0 14px 34px rgba(217,140,0,.38),inset 0 0 14px #fff;cursor:pointer;transition:transform .08s;touch-action:manipulation}
+.coin:active{transform:scale(.93)}
+.coin::after{content:"";position:absolute;top:-50%;left:-60%;width:45%;height:200%;background:linear-gradient(to right,transparent,rgba(255,255,255,.55),transparent);transform:rotate(25deg);animation:shine 3.5s infinite;pointer-events:none}
+@keyframes shine{0%{left:-60%}35%,100%{left:140%}}
+.coin img{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none;-webkit-user-drag:none;background:#fff}
+.tap-hint{display:inline-block;background:#f8f9fc;color:#344054;padding:6px 16px;border-radius:12px;font-size:12px;font-weight:700;margin-top:18px;border:1px solid #e4e7ec}
+.page{display:none}.page.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.title{color:#101828;font-weight:800;font-size:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.task,.skin{background:#f8f9fc;border:1px solid #e4e7ec;border-radius:14px;padding:12px;text-align:center}
+.task h4{margin:6px 0;color:#b87a00}
+button{cursor:pointer;outline:none}
+.action{background:linear-gradient(135deg,#ffdf78,#f5b82e);border:0;border-radius:10px;padding:10px;font-weight:800;width:100%;margin-top:8px;color:#1a1400;box-shadow:0 2px 6px rgba(245,184,46,.3)}
+.action:disabled{background:#e4e7ec;color:#98a2b3;box-shadow:none}
+.skin{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;text-align:left}
+.thumb{width:50px;height:50px;object-fit:cover;border-radius:50%;border:2px solid #f5b82e;background:#fff;pointer-events:none}
+.ref-card{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px dashed #f5b82e;border-radius:16px;padding:16px;text-align:center;margin-bottom:12px}
+.ref-link-box{background:#fff;border:1px solid #f5b82e;border-radius:10px;padding:12px;font-size:18px;font-weight:900;letter-spacing:2px;color:#9a5b00;margin:12px 0;word-break:break-all}
+.ref-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn-share{background:#111318;color:#ffdf78;border:0;border-radius:10px;padding:10px;font-weight:800;width:100%;margin-top:8px}
+.ref-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8f9fc;border:1px solid #e4e7ec;border-radius:14px;padding:12px;text-align:center}
+.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:420px;background:#fff;border:1px solid #e4e7ec;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.nav button{background:transparent;color:#667085;border:0;font-size:11px;font-weight:600;padding:8px 2px}
+.nav button.active{background:#fff4d4;color:#9a5b00;border-radius:12px;font-weight:800}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(3px);place-items:center;padding:15px;z-index:20}
+.modal.show{display:grid}
+.modalbox{background:#fff;border:2px solid #f5b82e;border-radius:20px;padding:22px;text-align:center;max-width:310px;color:#111}
+.float{position:fixed;color:#ff9900;font-weight:900;font-size:26px;pointer-events:none;animation:up .8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;z-index:15;text-shadow:0 2px 5px rgba(0,0,0,.5)}
+@keyframes up{0%{opacity:1;transform:translateY(0) scale(0.8)}100%{opacity:0;transform:translateY(-100px) scale(1.2)}}
+</style>
+</head>
+<body>
+<div id="loader">
+<div class="loader-logo"><img src="https://i.ibb.co/sJ2TBvDr/d92e64db-db4a-483a-b098-b779fd94f129-removalai-preview.png" alt="Sheru"></div>
+<div class="loader-title">🦁 SheruVerse</div>
+<div class="spinner"></div>
+<div class="load-text" id="loadPercent">Loading 0%</div>
+</div>
+
+<div class="app">
+<header>
+<div class="brand">🦁 Sheru Mining • Sheru Bhai</div>
+<div id="username" style="font-size:12px;margin-top:4px;color:#667085;font-weight:600">Sheru Bhai</div>
+<div class="stats">
+<div><div class="label">TOTAL COINS</div><div class="value" id="coins">0</div></div>
+<div><div class="label">MINING RATE</div><div class="value" style="color:#d97706"><span id="miningRateDisplay">0.1</span>/s</div></div>
+</div>
+</header>
+
+<section id="mine" class="page active">
+<div class="boss">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<b>⚡ Tap Energy</b>
+<span id="bossText" style="font-size:12px;font-weight:800;color:#9a5b00">1000 / 1000</span>
+</div>
+<div class="bar"><div class="fill" id="bossFill"></div></div>
+</div>
+<div class="tapbox">
+<div class="skinname" id="skinName">Active: Sheru Ka Beta</div>
+<div class="coin" id="coin"><img id="coinImg" alt="Sheru"></div>
+<div><span class="tap-hint" id="tapHint">👆 TAP TO MINE • +1 COIN</span></div>
+</div>
+</section>
+
+<section id="tasks" class="page">
+<div class="panel">
+<div class="title">📋 Daily Tasks & Rewards</div>
+<div class="grid">
+<div class="task">📅 Daily Check-in<h4>+5,000 Coins</h4><button class="action" id="daily">CLAIM</button></div>
+<div class="task">⏳ Hourly Reward<h4>+1,500 Coins</h4><button class="action" id="hourly">CLAIM</button></div>
+<div class="task">▶️ YouTube<h4>Watch & Earn</h4><button class="action" disabled>COMING SOON</button></div>
+<div class="task">✈️ Telegram<h4>Join Channel</h4><button class="action" disabled>COMING SOON</button></div>
+</div>
+</div>
+</section>
+
+<section id="skins" class="page">
+<div class="panel"><div class="title">🎭 Character Skins</div><div id="skinList"></div></div>
+</section>
+
+<section id="rank" class="page">
+<div class="panel"><div class="title">🏆 Top Miners</div><div id="leaderboard"></div></div>
+</section>
+
+<section id="friends" class="page">
+<div class="panel">
+<div class="title">👥 Invite Friends & Boost Speed</div>
+<div class="ref-card">
+<div style="font-size:12px;color:#78350f;font-weight:700">Invite friends to boost your mining speed by <b>+0.1/s</b> per invite!</div>
+<div class="ref-link-box" id="refCode">SHERU786</div>
+<div class="ref-btns">
+<button class="action" id="copyBtn" onclick="copyRef()">📋 Copy Code</button>
+<button class="btn-share" onclick="shareRef()">📤 Share Now</button>
+</div>
+</div>
+<div class="ref-stats">
+<div><div class="label">TOTAL INVITES</div><div class="value" style="font-size:20px" id="referralCount">0</div></div>
+<div><div class="label">SPEED BONUS</div><div class="value" style="font-size:20px;color:#d97706" id="speedBonus">+0.0/s</div></div>
+</div>
+</div>
+</section>
+</div>
+
+<nav class="nav">
+<button class="active" data-page="mine">⛏️<br>Mine</button>
+<button data-page="tasks">📋<br>Tasks</button>
+<button data-page="skins">🎭<br>Skins</button>
+<button data-page="rank">🏆<br>Rank</button>
+<button data-page="friends">👥<br>Friends</button>
+</nav>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<h3 id="modalTitle" style="color:#b87a00;margin-top:0">🎉 Achievement!</h3>
+<p id="modalText" style="font-size:15px;line-height:1.4;color:#344054"></p>
+<button class="action" onclick="closeModal()">Awesome!</button>
+</div>
+</div>
+
+<audio id="tapAudio" src="https://drive.google.com/uc?export=download&id=15smg45HWa6FDR3ui7ElDq48IJDnQ1vOO" preload="auto"></audio>
+<audio id="dialogueAudio" src="https://drive.google.com/uc?export=download&id=1conup2DIxpgxt6oVmxMSwSJAbXfZ3ixo" preload="auto"></audio>
+
+<script>
+const $=id=>document.getElementById(id);
+let loadVal=0;
+const loadTimer=setInterval(()=>{
+loadVal+=Math.floor(Math.random()*25)+18;
+if(loadVal>=100){loadVal=100;$("loadPercent").textContent="Ready!";clearInterval(loadTimer);setTimeout(()=>$("loader").classList.add("hide"),300)}
+else{$("loadPercent").textContent="Loading "+loadVal+"%"}
+},160);
+
+const SKINS=[
+{name:"Sheru Ka Beta",need:0,url:"https://i.ibb.co/sJ2TBvDr/d92e64db-db4a-483a-b098-b779fd94f129-removalai-preview.png"},
+{name:"Sheru Junior",need:100000,url:"https://i.ibb.co/S4cD6FTm/5988c0d4-ee3d-4a9b-ae9b-30ccc8262e00-removalai-preview.png"},
+{name:"Sheru Amma",need:500000,url:"https://i.ibb.co/MxmxjNTX/23a641fc-fb87-4e65-8712-28e8394bca10-removalai-preview.png"},
+{name:"Sheru Ninja",need:1000000,url:"https://i.ibb.co/6cnnpb2F/3d3ac811-78c2-4b2c-92a2-02c83aa06ba2-removalai-preview.png"},
+{name:"Sheru Don",need:2000000,url:"https://i.ibb.co/kgJQnxT7/1a249d00-8743-4510-a1b2-091efe963764-removalai-preview.png"},
+{name:"Sheru Cyber",need:5000000,url:"https://i.ibb.co/DHCCFMJN/667ec1a6-a4ab-432e-9e9e-d92bf0369f89-removalai-preview.png"},
+{name:"Sheru Maharaja",need:10000000,url:"https://i.ibb.co/2YmbK50y/b5f6e2b2-c346-4652-b6d7-628ad9cc6a5b-removalai-preview.png"},
+{name:"Sheru Cosmic Legend",need:20000000,url:"https://i.ibb.co/8Dns0C6R/df6b7679-9259-40d7-b54a-f95b65081075-removalai-preview.png"}
+];
+
+const MAX_ENERGY = 1000;
+const REFILL_PER_SEC = 1000 / 1200;
+const TAP_AUDIO_URL = "https://drive.google.com/uc?export=download&id=15smg45HWa6FDR3ui7ElDq48IJDnQ1vOO";
+
+let coins=0,skin=0,energy=1000,referrals=0,lastDaily=0,lastHourly=0,said1000=false,baseMiningRate=0.1,lastSaveTime=Date.now();
+
+try{
+let s=JSON.parse(localStorage.getItem("sheruSave"));
+if(s){
+coins=s.coins||0;
+skin=s.skin||0;
+energy=s.energy??1000;
+lastDaily=s.lastDaily||0;
+lastHourly=s.lastHourly||0;
+said1000=s.said1000||false;
+referrals=s.referrals||0;
+if(s.lastSaveTime){
+let offlineSec=Math.max(0,(Date.now()-s.lastSaveTime)/1000);
+energy=Math.min(MAX_ENERGY,energy+(offlineSec*REFILL_PER_SEC));
+coins+=offlineSec*(baseMiningRate+referrals*0.1);
+}
+}
+}catch(e){}
+
+const fallback=()=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><circle cx="150" cy="150" r="145" fill="#fff8eb" stroke="#f5b82e" stroke-width="8"/><text x="150" y="175" font-size="110" text-anchor="middle">🦁</text></svg>`);
+function setImage(img,i){if(img.dataset.current===SKINS[i].url)return;img.dataset.current=SKINS[i].url;img.onerror=()=>{img.onerror=null;img.src=fallback()};img.src=SKINS[i].url}
+function save(){lastSaveTime=Date.now();localStorage.setItem("sheruSave",JSON.stringify({coins,skin,energy,lastDaily,lastHourly,said1000,referrals,lastSaveTime}))}
+function show(t,m){$("modalTitle").textContent=t;$("modalText").textContent=m;$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+
+function playTapVoice(){
+const audio = new Audio(TAP_AUDIO_URL);
+audio.play().catch(()=>{});
+}
+
+function playFullDialogue(){
+const dAudio = $("dialogueAudio");
+dAudio.currentTime = 0;
+dAudio.play().catch(()=>{});
+}
+
+function check1000(){
+if(coins>=1000&&!said1000){
+said1000=true;
+playFullDialogue();
+show("🔥 1,000 COINS MILESTONE!","🦁 शेरू भाई डायलॉग:\n\"तड़पन तड़पन, तड़प के मारम, पटक के मारम!\"");
+}
+}
+
+function render(){
+$("coins").textContent=Math.floor(coins).toLocaleString("en-IN");
+$("skinName").textContent="Active: "+SKINS[skin].name;
+setImage($("coinImg"),skin);
+let dispEnergy=Math.floor(energy);
+$("bossText").textContent=dispEnergy+" / "+MAX_ENERGY;
+$("bossFill").style.width=(energy/MAX_ENERGY*100)+"%";
+let bonus=referrals*0.1,currentRate=baseMiningRate+bonus;
+$("miningRateDisplay").textContent=currentRate.toFixed(1);
+$("referralCount").textContent=referrals;
+$("speedBonus").textContent="+"+bonus.toFixed(1)+"/s";
+$("daily").disabled=Date.now()-lastDaily<86400000;
+$("daily").textContent=$("daily").disabled?"CLAIMED":"CLAIM";
+$("hourly").disabled=Date.now()-lastHourly<3600000;
+$("hourly").textContent=$("hourly").disabled?"CLAIMED":"CLAIM";
+$("tapHint").textContent="👆 TAP TO MINE • +1 COIN";
+renderSkins();renderRank();save();
+}
+
+function renderSkins(){
+$("skinList").innerHTML="";
+SKINS.forEach((s,i)=>{
+let unlocked=coins>=s.need,row=document.createElement("div");row.className="skin";
+let left=document.createElement("div");left.style.cssText="display:flex;align-items:center;gap:10px";
+let img=document.createElement("img");img.className="thumb";img.alt=s.name;setImage(img,i);
+let info=document.createElement("div");
+info.innerHTML=`<b style="font-size:13px;color:#101828">${s.name}</b><div style="font-size:11px;color:#667085;margin-top:3px">${unlocked?"Unlocked":"Unlock at "+s.need.toLocaleString("en-IN")}</div>`;
+left.append(img,info);
+let btn=document.createElement("button");btn.className="action";btn.style.cssText="width:78px;margin:0";
+btn.textContent=skin===i?"ACTIVE":unlocked?"EQUIP":"LOCKED";btn.disabled=!unlocked||skin===i;
+btn.onclick=()=>{skin=i;render()};
+row.append(left,btn);$("skinList").append(row);
+});
+}
+
+function renderRank(){
+$("leaderboard").innerHTML="";
+[["You (Sheru Bhai)",coins],["Sheru Miner",42000],["Gold Hunter",28000],["Coin Master",19000]].sort((a,b)=>b[1]-a[1]).forEach((n,i)=>{
+let d=document.createElement("div");
+d.style.cssText=`padding:12px 8px;border-bottom:1px solid #e4e7ec;display:flex;justify-content:space-between;font-weight:${i===0?"800":"600"}`;
+d.innerHTML=`<span>${i+1}. ${n[0]}</span><span style="color:#b87a00">${Math.floor(n[1]).toLocaleString("en-IN")} 🪙</span>`;
+$("leaderboard").append(d);
+});
+}
+
+$("coin").addEventListener("pointerdown",e=>{
+e.preventDefault();
+const rect=$("coin").getBoundingClientRect();
+if(Math.hypot(e.clientX-(rect.left+rect.width/2),e.clientY-(rect.top+rect.height/2))>rect.width/2)return;
+
+playTapVoice();
+
+let f=document.createElement("div");f.className="float";
+if(energy>=1){
+coins++;
+energy=Math.max(0,energy-1);
+f.innerHTML="🪙 +1";
+}else{
+f.innerHTML="🪙 +0";
+}
+f.style.left=(e.clientX-15)+"px";f.style.top=(e.clientY-25)+"px";document.body.append(f);
+setTimeout(()=>f.remove(),800);
+
+let unlocked=SKINS.findIndex((s,i)=>i>skin&&coins>=s.need);
+if(unlocked>skin){skin=unlocked;show("🎭 New Skin Unlocked!",SKINS[skin].name+" unlocked!")}
+check1000();render();
+});
+
+$("daily").onclick=()=>{if(Date.now()-lastDaily>=86400000){lastDaily=Date.now();coins+=5000;check1000();render();show("🎁 Daily Reward","+5,000 Coins!")}};
+$("hourly").onclick=()=>{if(Date.now()-lastHourly>=3600000){lastHourly=Date.now();coins+=1500;check1000();render();show("⚡ Hourly Reward","+1,500 Coins!")}};
+
+document.querySelectorAll(".nav button").forEach(btn=>{
+btn.onclick=()=>{
+document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b===btn));
+document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.page));
+};
+});
+
+function copyRef(){
+let code=$("refCode").textContent;
+if(navigator.clipboard)navigator.clipboard.writeText(code).then(()=>{$("copyBtn").textContent="✅ Copied!";setTimeout(()=>$("copyBtn").textContent="📋 Copy Code",2000)});
+}
+function shareRef(){
+let code=$("refCode").textContent;
+let url=`https://t.me/Sheru_Bhai_Bot?start=${code}`;
+let txt=`🦁 Sheru Mining join karo! Use my referral code: ${code}`;
+if(window.Telegram?.WebApp)Telegram.WebApp.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}`);
+else window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}`,"_blank");
+}
+
+if(window.Telegram?.WebApp){
+Telegram.WebApp.ready();Telegram.WebApp.expand();
+let u=Telegram.WebApp.initDataUnsafe?.user;
+if(u){
+$("username").textContent=u.first_name||"Sheru Bhai";
+$("refCode").textContent=`SHERU${String(u.id).slice(-4)}`;
+}
+if(new URLSearchParams(window.location.search).has("start")){referrals+=1;save()}
+}
+
+let last=Date.now();
+setInterval(()=>{
+let now=Date.now(),sec=Math.min(10,(now-last)/1000);last=now;
+coins+=sec*(baseMiningRate+referrals*0.1);
+if(energy<MAX_ENERGY){
+energy=Math.min(MAX_ENERGY,energy+(sec*REFILL_PER_SEC));
+}
+check1000();render();
+},1000);
+
+render();
+</script>
+</body>
+</html>
