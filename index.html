@@ -305,7 +305,7 @@ if(navigator.clipboard)navigator.clipboard.writeText(code).then(()=>{$("copyBtn"
 }
 function shareRef(){
 let code=$("refCode").textContent;
-let url=`https://t.me/Sheru_Bhai_Bot?start=${code}`;
+let url=`https://t.me/SheruMiningBot?start=${code}`;
 let txt=`🦁 Sheru Mining join karo! Use my referral code: ${code}`;
 if(window.Telegram?.WebApp)Telegram.WebApp.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}`);
 else window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}`,"_blank");
