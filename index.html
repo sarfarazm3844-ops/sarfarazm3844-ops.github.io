@@ -72,7 +72,7 @@ button{cursor:pointer;outline:none}
 
 <div class="app">
   <header>
-       <div class="brand">🦁 Sheru Mining • Sheru Bhai</div>
+    <div class="brand">🦁 Sheru Mining • Sheru Bhai</div>
     <div id="username" style="font-size:12px;margin-top:4px;color:#667085;font-weight:600">Sheru Bhai</div>
     <div class="stats">
       <div><div class="label">TOTAL COINS</div><div class="value" id="coins">0</div></div>
@@ -154,7 +154,8 @@ button{cursor:pointer;outline:none}
     <button onclick="sendMessage()" style="padding:8px 12px; background:#ff9900; color:white; font-weight:700; border:none; border-radius:8px;">Send</button>
   </div>
 </div>
-  <button id="chat-toggle-btn" onclick="toggleChat()" style="position:fixed; bottom:85px; right:20px; width:50px; height:50px; border-radius:50%; background:#ff9900; color:white; border:none; font-size:24px; z-index:1000; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">💬</button>
+
+<button id="chat-toggle-btn" onclick="toggleChat()" style="position:fixed; bottom:85px; right:20px; width:50px; height:50px; border-radius:50%; background:#ff9900; color:white; border:none; font-size:24px; z-index:1000; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">💬</button>
 
 <div class="modal" id="modal">
   <div class="modalbox">
@@ -238,7 +239,6 @@ const SKINS=[
   {name:"Sheru Ninja",need:1000000,url:"https://i.ibb.co/6cnnpb2F/3d3ac811-78c2-4b2c-92a2-02c83aa06ba2-removalai-preview.png?v=2"},
   {name:"Sheru Don",need:2000000,url:"https://i.ibb.co/kgJQnxT7/1a249d00-8743-4510-a1b2-091efe963764-removalai-preview.png?v=2"},
   {name:"Sheru Cyber",need:5000000,url:"https://i.ibb.co/DHCCFMJN/667ec1a6-a4ab-432e-9e9e-d92bf0369f89-removalai-preview.png?v=2"},
-  {name:"Sheru Maharaja",need:109f89-removalai-preview.png?v=2"},
   {name:"Sheru Maharaja",need:10000000,url:"https://i.ibb.co/2YmbK50y/b5f6e2b2-c346-4652-b6d7-628ad9cc6a5b-removalai-preview.png?v=2"},
   {name:"Sheru Cosmic Legend",need:20000000,url:"https://i.ibb.co/8Dns0C6R/df6b7679-9259-40d7-b54a-f95b65081075-removalai-preview.png?v=2"}
 ];
@@ -331,6 +331,18 @@ function renderSkins(){
 }
 
 function renderRank(){
+  const leaders=[
+    {name:"🦁 Sheru Boss",score:25000000},
+    {name:"👑 King Miner",score:12400000},
+    {name:"🔥 Crypto Sher",score:5800000},
+    {name:"⚡ Bhaijaan",score:1200000},
+    {name:$("username").textContent+" (You)",score:Math.floor(coins)}
+  ].sort((a,b)=>b.score-a.score);
+  $("leaderboard").innerHTML=leaders.map((l,idx)=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#f8f9fc;border:1px solid #e4e7ec;border-radius:12px;margin-bottom:8px">
+      <b style="font-size:13px;color:#101828">#${idx+1} ${l.name}</b>
+      <span style="font-weight:800;color:#b87a00;font-size:13px">${l.score.toLocaleString("en-IN")} 🪙</span>
+    <function renderRank(){
   const leaders=[
     {name:"🦁 Sheru Boss",score:25000000},
     {name:"👑 King Miner",score:12400000},
