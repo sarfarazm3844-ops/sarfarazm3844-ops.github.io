@@ -82,14 +82,22 @@ button{cursor:pointer;outline:none}
 .float{position:fixed;color:#ff9900;font-weight:900;font-size:26px;pointer-events:none;animation:up .8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;z-index:15;text-shadow:0 2px 5px rgba(0,0,0,.5)}
 @keyframes up{0%{opacity:1;transform:translateY(0) scale(0.8)}100%{opacity:0;transform:translateY(-100px) scale(1.2)}}
 </style>
-<div id="chat-container" style="position:fixed; bottom:20px; right:20px; width:300px; background:#fff; border:1px solid #ccc; padding:10px; border-radius:10px; z-index:1000;">
-  <div id="messages" style="height:150px; overflow-y:scroll; border-bottom:1px solid #ccc; margin-bottom:10px;"></div>
-  <input type="text" id="messageInput" placeholder="Type a message..." style="width:70%; padding:5px;">
-  <button onclick="sendMessage()" style="padding:5px;">Send</button>
+<button id="chat-toggle-btn" onclick="toggleChat()" style="position:fixed; bottom:20px; right:20px; width:50px; height:50px; border-radius:50%; background:#ff9900; color:white; border:none; font-size:24px; z-index:1000; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">💬</button>
+
+<div id="chat-container" style="display:none; position:fixed; bottom:80px; right:20px; width:280px; background:#fff; border:1px solid #ccc; padding:10px; border-radius:10px; z-index:1000; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+  <div id="messages" style="height:150px; overflow-y:scroll; border-bottom:1px solid #ccc; margin-bottom:10px; font-size: 14px;"></div>
+  <div style="display: flex; gap: 5px;">
+    <input type="text" id="messageInput" placeholder="Type a message..." style="flex-grow:1; padding:5px; border: 1px solid #ccc; border-radius: 4px;">
+    <button onclick="sendMessage()" style="padding:5px 10px; background:#ff9900; color:white; border:none; border-radius: 4px;">Send</button>
+  </div>
 </div>
 
 <script>
-  // Initialize Realtime Database
+  function toggleChat() {
+    const chat = document.getElementById('chat-container');
+    chat.style.display = chat.style.display === 'none' ? 'block' : 'none';
+  }
+
   const db = firebase.database();
   const messagesRef = db.ref('messages');
 
@@ -108,9 +116,11 @@ button{cursor:pointer;outline:none}
   messagesRef.on('child_added', (snapshot) => {
     const message = snapshot.val();
     const messagesDiv = document.getElementById('messages');
-    messagesDiv.innerHTML += `<div><b>User:</b> ${message.text}</div>`;
+    messagesDiv.innerHTML += `<div style="margin-bottom: 5px;"><b>User:</b> ${message.text}</div>`;
     messagesDiv.scrollTop = messagesDiv.scrollHeight;
   });
+</script>
+  
 </script>
   
 </head>
