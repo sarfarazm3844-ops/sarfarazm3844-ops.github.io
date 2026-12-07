@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Sheru Mining Sheru Bhai</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-// Import the functions you need from the SDKs you need
+<script // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 // TODO: Add SDKs for Firebase products that you want to use
@@ -26,7 +26,7 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+const analytics = getAnalytics(app) </script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#f3f5f9;color:#1a1c23;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:12px 12px 90px;user-select:none;-webkit-user-select:none}
@@ -72,17 +72,6 @@ button{cursor:pointer;outline:none}
 .ref-link-box{background:#fff;border:1px solid #f5b82e;border-radius:10px;padding:12px;font-size:18px;font-weight:900;letter-spacing:2px;color:#9a5b00;margin:12px 0;word-break:break-all}
 .ref-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .btn-share{background:#111318;color:#ffdf78;border:0;border-radius:10px;padding:10px;font-weight:800;width:100%;margin-top:8px}
-.ref-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8f9fc;border:1px solid #e4e7ec;border-radius:14px;padding:12px;text-align:center}
-.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:420px;background:#fff;border:1px solid #e4e7ec;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,.1)}
-.nav button{background:transparent;color:#667085;border:0;font-size:11px;font-weight:600;padding:8px 2px}
-.nav button.active{background:#fff4d4;color:#9a5b00;border-radius:12px;font-weight:800}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(3px);place-items:center;padding:15px;z-index:20}
-.modal.show{display:grid}
-.modalbox{background:#fff;border:2px solid #f5b82e;border-radius:20px;padding:22px;text-align:center;max-width:310px;color:#111}
-.float{position:fixed;color:#ff9900;font-weight:900;font-size:26px;pointer-events:none;animation:up .8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;z-index:15;text-shadow:0 2px 5px rgba(0,0,0,.5)}
-@keyframes up{0%{opacity:1;transform:translateY(0) scale(0.8)}100%{opacity:0;transform:translateY(-100px) scale(1.2)}}
-</style>
-<button id="chat-toggle-btn" onclick="toggleChat()" style="position:fixed; bottom:20px; right:20px; width:50px; height:50px; border-radius:50%; background:#ff9900; color:white; border:none; font-size:24px; z-index:1000; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">💬</button>
 
 <div id="chat-container" style="display:none; position:fixed; bottom:80px; right:20px; width:280px; background:#fff; border:1px solid #ccc; padding:10px; border-radius:10px; z-index:1000; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
   <div id="messages" style="height:150px; overflow-y:scroll; border-bottom:1px solid #ccc; margin-bottom:10px; font-size: 14px;"></div>
@@ -202,6 +191,18 @@ button{cursor:pointer;outline:none}
 <button data-page="skins">🎭<br>Skins</button>
 <button data-page="rank">🏆<br>Rank</button>
 <button data-page="friends">👥<br>Friends</button>
+
+.ref-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8f9fc;border:1px solid #e4e7ec;border-radius:14px;padding:12px;text-align:center}
+.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:420px;background:#fff;border:1px solid #e4e7ec;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.nav button{background:transparent;color:#667085;border:0;font-size:11px;font-weight:600;padding:8px 2px}
+.nav button.active{background:#fff4d4;color:#9a5b00;border-radius:12px;font-weight:800}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(3px);place-items:center;padding:15px;z-index:20}
+.modal.show{display:grid}
+.modalbox{background:#fff;border:2px solid #f5b82e;border-radius:20px;padding:22px;text-align:center;max-width:310px;color:#111}
+.float{position:fixed;color:#ff9900;font-weight:900;font-size:26px;pointer-events:none;animation:up .8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;z-index:15;text-shadow:0 2px 5px rgba(0,0,0,.5)}
+@keyframes up{0%{opacity:1;transform:translateY(0) scale(0.8)}100%{opacity:0;transform:translateY(-100px) scale(1.2)}}
+</style>
+<button id="chat-toggle-btn" onclick="toggleChat()" style="position:fixed; bottom:20px; right:20px; width:50px; height:50px; border-radius:50%; background:#ff9900; color:white; border:none; font-size:24px; z-index:1000; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">💬</button>
 </nav>
 
 <div class="modal" id="modal">
