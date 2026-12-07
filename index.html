@@ -329,20 +329,7 @@ function renderSkins(){
     $("skinList").append(row);
   });
 }
-
-function renderRank(){
-  const leaders=[
-    {name:"🦁 Sheru Boss",score:25000000},
-    {name:"👑 King Miner",score:12400000},
-    {name:"🔥 Crypto Sher",score:5800000},
-    {name:"⚡ Bhaijaan",score:1200000},
-    {name:$("username").textContent+" (You)",score:Math.floor(coins)}
-  ].sort((a,b)=>b.score-a.score);
-  $("leaderboard").innerHTML=leaders.map((l,idx)=>`
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#f8f9fc;border:1px solid #e4e7ec;border-radius:12px;margin-bottom:8px">
-      <b style="font-size:13px;color:#101828">#${idx+1} ${l.name}</b>
-      <span style="font-weight:800;color:#b87a00;font-size:13px">${l.score.toLocaleString("en-IN")} 🪙</span>
-    <function renderRank(){
+<function renderRank(){
   const leaders=[
     {name:"🦁 Sheru Boss",score:25000000},
     {name:"👑 King Miner",score:12400000},
